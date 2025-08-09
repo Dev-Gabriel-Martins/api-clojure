@@ -1,0 +1,10 @@
+services:
+  clojure-app:
+    image: clojure:openjdk-17-tools-deps
+    container_name: clojure-pets-api
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    command: ["clj", "-M", "-m", "my-api.core"]
